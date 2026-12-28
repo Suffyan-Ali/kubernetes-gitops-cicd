@@ -1,0 +1,53 @@
+name: Publish verified image
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Publish this tested main revision to GHCR'
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: inputs.confirm && github.repository == 'Suffyan-Ali/kubernetes-gitops-cicd' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
+        with:
+          version: v3.19.2
+      - name: Install checksummed tools and PyYAML
+        run: |
+          bash scripts/tools.sh
+          python3 -m venv "$RUNNER_TEMP/delivery"
+          "$RUNNER_TEMP/delivery/bin/pip" install PyYAML==6.0.3
+          echo "$RUNNER_TEMP/delivery/bin" >> "$GITHUB_PATH"
+          echo "$PWD/.tools" >> "$GITHUB_PATH"
+      - name: Test Go, promotion rules and Kubernetes manifests
+        run: bash scripts/check.sh
+      - name: Build once, smoke test and scan with Trivy
+        run: bash scripts/image.sh
+      - name: Exercise the exact image on a disposable cluster
+        run: bash scripts/e2e.sh
+      - name: Publish the verified image by ID
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          export DOCKER_CONFIG="$(mktemp -d)"
+          trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          bash scripts/publish.sh
+          echo "Promote this digest in Git" >> "$GITHUB_STEP_SUMMARY"
+          cat reports/release.ref >> "$GITHUB_STEP_SUMMARY"
