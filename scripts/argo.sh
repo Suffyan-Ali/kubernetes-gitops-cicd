@@ -10,6 +10,13 @@ trap 'rm -f "$manifest"' EXIT
 curl -fsSL --retry 3 --max-time 120 \
   https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/core-install.yaml -o "$manifest"
 echo "4ef58c3726ada9932de025ac6891cf473e2aefacfbf4d70b63a44f287947094f  $manifest" | sha256sum -c -
+# Keep the upstream Redis release, but pin the multi-platform Docker Official
+# Image directly. Verify the upstream installer before changing this one line.
+upstream='public.ecr.aws/docker/library/redis:8.10.1-alpine'
+redis='docker.io/library/redis:8.10.1-alpine@sha256:ef216d85ec44f4fdf7c0e6df2d1757a4734ed32fbb278cabd3181b5a27353b79'
+[[ $(grep -Fc "image: $upstream" "$manifest") == 1 ]] || { echo "Check upstream Redis image"; exit 1; }
+sed -i "s|image: $upstream$|image: $redis|" "$manifest"
+grep -Fq "image: $redis" "$manifest"
 for ns in argocd probe-dev probe-staging probe-production; do
   k create namespace "$ns" --dry-run=client -o yaml | k apply -f -
 done

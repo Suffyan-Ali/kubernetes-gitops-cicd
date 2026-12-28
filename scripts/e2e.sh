@@ -15,6 +15,7 @@ cleanup() {
   set +e
   if ((status != 0)); then
     kubectl --context "$context" get pods -A
+    kubectl --context "$context" -n argocd get events --sort-by=.lastTimestamp | tail -30
     kubectl --context "$context" -n argocd get application probe-dev -o yaml
     kubectl --context "$context" -n probe-dev get events --sort-by=.lastTimestamp | tail -25
   fi
