@@ -1,0 +1,9 @@
+{
+  "environment": "staging",
+  "active": "blue",
+  "mode": "stable",
+  "blue": "",
+  "green": "",
+  "previous": false,
+  "pullSecret": ""
+}

@@ -1,0 +1,8 @@
+# Use one of the environment files. Empty slots intentionally fail rendering.
+environment: dev
+active: blue
+mode: stable
+blue: ""
+green: ""
+previous: false
+pullSecret: ""
