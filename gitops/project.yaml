@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: delivery
+  namespace: argocd
+spec:
+  description: Only this chart repository and three pre-created namespaces
+  sourceRepos:
+    - https://github.com/Suffyan-Ali/kubernetes-gitops-cicd.git
+  destinations:
+    - {namespace: probe-dev, server: https://kubernetes.default.svc}
+    - {namespace: probe-staging, server: https://kubernetes.default.svc}
+    - {namespace: probe-production, server: https://kubernetes.default.svc}
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - {group: apps, kind: Deployment}
+    - {group: "", kind: Service}

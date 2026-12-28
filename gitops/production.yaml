@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: probe-production
+  namespace: argocd
+spec:
+  project: delivery
+  source:
+    repoURL: https://github.com/Suffyan-Ali/kubernetes-gitops-cicd.git
+    targetRevision: main
+    path: chart
+    helm:
+      valueFiles: [production.json]
+  destination:
+    namespace: probe-production
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+    retry:
+      limit: 3
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 1m
