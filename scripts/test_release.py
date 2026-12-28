@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 import yaml
+from exercise import ready_names
 from release import ROOT, ENVS, validate, transition, change
 
 A, B = ["registry.local:5001/team/probe@sha256:" + x * 64 for x in "ab"]
@@ -85,6 +86,14 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(original, f.read_bytes())
 
     def test_rendered_routing(self):
+        with self.subTest("drift can temporarily empty the EndpointSlice"):
+            for empty_slice in [{"endpoints": None}, {"endpoints": []}, {}]:
+                self.assertEqual(ready_names({"items": [empty_slice]}), [])
+            endpoints = [{"targetRef": {"name": "a"}, "conditions": {"ready": True}},
+                         {"targetRef": {"name": "b"}, "conditions": {"ready": False}}]
+            slices = {"items": [{"endpoints": None}, {"endpoints": endpoints}]}
+            self.assertEqual(ready_names(slices), ["a"])
+
         for env in ENVS:
             for active in ["blue", "green"]:
                 for mode in ["preview", "canary", "stable"]:

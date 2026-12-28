@@ -8,9 +8,10 @@ import time
 import yaml
 from release import ROOT, transition
 
-context, revision, baseline, candidate = sys.argv[1:]
-if not context.startswith("kind-delivery-ci-") or not os.environ.get("KUBECONFIG"):
-    sys.exit("This exercise requires the disposable context created by e2e.sh")
+def ready_names(slices):
+    # While a selector matches no Pods, an EndpointSlice can carry endpoints: null.
+    return [ep["targetRef"]["name"] for obj in slices["items"]
+            for ep in (obj.get("endpoints") or []) if ep.get("conditions", {}).get("ready")]
 
 
 def k(*args, body=None):
@@ -59,10 +60,15 @@ def settled(v):
         want = {slot: 1 if svc == "probe-preview" else 3}
         if v["mode"] == "canary" and svc == "probe":
             want[other] = 1
+        expected_selector = {"app": "probe"}
+        if len(want) == 1:
+            expected_selector["slot"] = slot
+        selector = get("probe-dev", "service/" + svc)["spec"]["selector"]
+        if selector != expected_selector:
+            return False, f"{svc} selector {selector} has not converged"
         slices = json.loads(k("-n", "probe-dev", "get", "endpointslices", "-l",
                               "kubernetes.io/service-name=" + svc, "-o", "json"))
-        names = [ep["targetRef"]["name"] for obj in slices["items"]
-                 for ep in obj["endpoints"] if ep["conditions"].get("ready")]
+        names = ready_names(slices)
         counts = {s: sum(name.startswith("probe-" + s + "-") for name in names) for s in want}
         if counts != want or len(names) != sum(want.values()):
             return False, f"{svc} endpoint names: {names}"
@@ -77,17 +83,25 @@ def settled(v):
     return True, str(evidence)
 
 
-app = yaml.safe_load((ROOT / "gitops/dev.yaml").read_text())
-source = app["spec"]["source"]
-source["targetRevision"] = revision
-# The public chart comes from Git. Ephemeral registry URLs only exist inside this test.
-v = dict(environment="dev", active="blue", mode="stable", blue="", green="", previous=False, pullSecret="")
-for action, image in [("init", baseline), ("prepare", candidate), ("canary", None),
-                      ("switch", None), ("rollback", None)]:
-    v = transition(v, action, image)
-    source["helm"]["values"] = json.dumps(v)
-    k("apply", "-f", "-", body=json.dumps(app))
-    until(action, lambda: settled(v))
+if __name__ == "__main__":
+    context, revision, baseline, candidate = sys.argv[1:]
+    if not context.startswith("kind-delivery-ci-") or not os.environ.get("KUBECONFIG"):
+        sys.exit("This exercise requires the disposable context created by e2e.sh")
 
-k("-n", "probe-dev", "patch", "service", "probe", "--type=merge", "-p", '{"spec":{"selector":{"slot":"broken"}}}')
-until("Argo CD repaired selector drift", lambda: settled(v))
+    app = yaml.safe_load((ROOT / "gitops/dev.yaml").read_text())
+    source = app["spec"]["source"]
+    source["targetRevision"] = revision
+    # The public chart comes from Git. Ephemeral registry URLs only exist inside this test.
+    v = dict(environment="dev", active="blue", mode="stable", blue="", green="", previous=False, pullSecret="")
+    for action, image in [("init", baseline), ("prepare", candidate), ("canary", None),
+                          ("switch", None), ("rollback", None)]:
+        v = transition(v, action, image)
+        source["helm"]["values"] = json.dumps(v)
+        k("apply", "-f", "-", body=json.dumps(app))
+        until(action, lambda: settled(v))
+
+    patched = json.loads(k("-n", "probe-dev", "patch", "service", "probe", "--type=merge",
+                           "-p", '{"spec":{"selector":{"slot":"broken"}}}', "-o", "json"))
+    if patched["spec"]["selector"].get("slot") != "broken":
+        raise RuntimeError("selector fault injection did not take effect")
+    until("Argo CD repaired selector drift", lambda: settled(v))
