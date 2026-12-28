@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="722" viewBox="0 0 1160 722" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="diagram-title desc">
+<title id="diagram-title">Which Pods receive traffic?</title><desc id="desc">Blue starts active. Preview keeps traffic separate, canary selects all four ready endpoints, switch moves active traffic to green, and rollback goes back to blue.</desc>
+<defs><marker id="a82baff" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#82baff"/></marker><marker id="a4ae4c1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#4ae4c1"/></marker><marker id="affcb79" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffcb79"/></marker></defs>
+<rect x="0" y="0" width="1160" height="722" rx="14" fill="#0b182b" stroke="none" stroke-width="1.8"/>
+<text x="40" y="46" fill="#4ae4c1" font-size="16" font-weight="700" text-anchor="start" letter-spacing="2">02     /     KUBERNETES     +     GITOPS</text>
+<text x="1120" y="46" fill="#b3c7d9" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1">SUFFYAN ALI     /     02</text>
+<text x="40" y="101" fill="#f2f7fe" font-size="39" font-weight="700" text-anchor="start" letter-spacing="0">Which Pods receive traffic?</text>
+<text x="40" y="146" fill="#b3c7d9" font-size="21" font-weight="500" text-anchor="start" letter-spacing="0">Each dot represents a ready Pod behind the named Service after the rollout settles.</text>
+<text x="40" y="219" fill="#b3c7d9" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.3">RELEASE STATE</text>
+<text x="424" y="219" fill="#b3c7d9" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.3">PRIMARY SERVICE</text>
+<text x="812" y="219" fill="#b3c7d9" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.3">PREVIEW SERVICE</text>
+<rect x="40" y="240" width="1080" height="86" rx="14" fill="#142941" stroke="#2a445f" stroke-width="1.8"/>
+<text x="64" y="276" fill="#f2f7fe" font-size="24" font-weight="700" text-anchor="start" letter-spacing="0">Preview</text>
+<text x="64" y="303" fill="#b3c7d9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Check the candidate</text>
+<path d="M328 283h55" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<circle cx="442" cy="283" r="13" fill="#82baff" />
+<circle cx="482" cy="283" r="13" fill="#82baff" />
+<circle cx="522" cy="283" r="13" fill="#82baff" />
+<text x="615" y="290" fill="#f2f7fe" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0">3 blue</text>
+<circle cx="837" cy="283" r="13" fill="#4ae4c1" />
+<text x="873" y="290" fill="#f2f7fe" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0">1 green</text>
+<rect x="40" y="339" width="1080" height="86" rx="14" fill="#20364a" stroke="#ffcb79" stroke-width="1.8"/>
+<text x="64" y="375" fill="#f2f7fe" font-size="24" font-weight="700" text-anchor="start" letter-spacing="0">Canary</text>
+<text x="64" y="402" fill="#b3c7d9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Select both slots</text>
+<path d="M328 382h55" stroke="#ffcb79" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#affcb79)"/>
+<circle cx="442" cy="382" r="13" fill="#82baff" />
+<circle cx="482" cy="382" r="13" fill="#82baff" />
+<circle cx="522" cy="382" r="13" fill="#82baff" />
+<circle cx="562" cy="382" r="13" fill="#4ae4c1" />
+<text x="615" y="389" fill="#f2f7fe" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0">3 blue + 1 green</text>
+<circle cx="837" cy="382" r="13" fill="#4ae4c1" />
+<text x="873" y="389" fill="#f2f7fe" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0">1 green</text>
+<rect x="40" y="438" width="1080" height="86" rx="14" fill="#142941" stroke="#2a445f" stroke-width="1.8"/>
+<text x="64" y="474" fill="#f2f7fe" font-size="24" font-weight="700" text-anchor="start" letter-spacing="0">Switch</text>
+<text x="64" y="501" fill="#b3c7d9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Make green active</text>
+<path d="M328 481h55" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<circle cx="442" cy="481" r="13" fill="#4ae4c1" />
+<circle cx="482" cy="481" r="13" fill="#4ae4c1" />
+<circle cx="522" cy="481" r="13" fill="#4ae4c1" />
+<text x="615" y="488" fill="#f2f7fe" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0">3 green</text>
+<circle cx="837" cy="481" r="13" fill="#82baff" />
+<text x="873" y="488" fill="#f2f7fe" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0">1 blue</text>
+<rect x="40" y="537" width="1080" height="86" rx="14" fill="#142941" stroke="#2a445f" stroke-width="1.8"/>
+<text x="64" y="573" fill="#f2f7fe" font-size="24" font-weight="700" text-anchor="start" letter-spacing="0">Rollback</text>
+<text x="64" y="600" fill="#b3c7d9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">Restore blue</text>
+<path d="M328 580h55" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<circle cx="442" cy="580" r="13" fill="#82baff" />
+<circle cx="482" cy="580" r="13" fill="#82baff" />
+<circle cx="522" cy="580" r="13" fill="#82baff" />
+<text x="615" y="587" fill="#f2f7fe" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0">3 blue</text>
+<circle cx="837" cy="580" r="13" fill="#4ae4c1" />
+<text x="873" y="587" fill="#f2f7fe" font-size="20" font-weight="600" text-anchor="start" letter-spacing="0">1 green</text>
+<text x="40" y="684" fill="#ffcb79" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">Canary traffic varies with connection reuse, endpoint readiness and routing. These counts describe endpoints.</text>
+</svg>

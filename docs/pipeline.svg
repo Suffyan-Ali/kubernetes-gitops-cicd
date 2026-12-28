@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="778" viewBox="0 0 1160 778" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="diagram-title desc">
+<title id="diagram-title">From a Git commit to a running Pod</title><desc id="desc">GitHub Actions or Jenkins tests a Docker image and publishes it on approval. Reviewed Git changes select immutable images for Argo CD to reconcile.</desc>
+<defs><marker id="a82baff" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#82baff"/></marker><marker id="a4ae4c1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#4ae4c1"/></marker><marker id="affcb79" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffcb79"/></marker></defs>
+<rect x="0" y="0" width="1160" height="778" rx="14" fill="#0b182b" stroke="none" stroke-width="1.8"/>
+<text x="40" y="46" fill="#4ae4c1" font-size="16" font-weight="700" text-anchor="start" letter-spacing="2">02     /     KUBERNETES     +     GITOPS</text>
+<text x="1120" y="46" fill="#b3c7d9" font-size="16" font-weight="700" text-anchor="end" letter-spacing="1">SUFFYAN ALI     /     01</text>
+<text x="40" y="101" fill="#f2f7fe" font-size="39" font-weight="700" text-anchor="start" letter-spacing="0">From a Git commit to a running Pod</text>
+<text x="40" y="160" fill="#82baff" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.4">01    /    BUILD AND VERIFY</text>
+<rect x="40" y="184" width="240" height="100" rx="14" fill="#142941" stroke="#82baff" stroke-width="1.8"/>
+<text x="160" y="230" fill="#82baff" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Source commit</text>
+<text x="160" y="259" fill="#f2f7fe" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0">Go service + tests</text>
+<path d="M280 234h40" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<rect x="320" y="184" width="240" height="100" rx="14" fill="#142941" stroke="#82baff" stroke-width="1.8"/>
+<text x="440" y="230" fill="#82baff" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">CI runner</text>
+<text x="440" y="259" fill="#f2f7fe" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0">Actions or Jenkins</text>
+<path d="M560 234h40" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<rect x="600" y="184" width="240" height="100" rx="14" fill="#142941" stroke="#82baff" stroke-width="1.8"/>
+<text x="720" y="230" fill="#82baff" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Image gates</text>
+<text x="720" y="259" fill="#f2f7fe" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0">HTTP · Trivy · kind</text>
+<path d="M840 234h40" stroke="#82baff" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a82baff)"/>
+<rect x="880" y="184" width="240" height="100" rx="14" fill="#142941" stroke="#82baff" stroke-width="1.8"/>
+<text x="1000" y="230" fill="#82baff" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Registry</text>
+<text x="1000" y="259" fill="#f2f7fe" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0">GHCR on approval</text>
+<path d="M1000 284V400" stroke="#ffcb79" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#affcb79)"/>
+<text x="978" y="347" fill="#ffcb79" font-size="18" font-weight="600" text-anchor="end" letter-spacing="0">Select tested digest</text>
+<text x="40" y="356" fill="#4ae4c1" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1.4">02    /    REVIEW AND RECONCILE</text>
+<rect x="815" y="400" width="305" height="96" rx="14" fill="#142941" stroke="#ffcb79" stroke-width="1.8"/>
+<text x="967.5" y="444" fill="#ffcb79" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Git pull request</text>
+<text x="967.5" y="473" fill="#f2f7fe" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0">One environment file</text>
+<rect x="428" y="400" width="304" height="96" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.8"/>
+<text x="580" y="444" fill="#4ae4c1" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Desired state</text>
+<text x="580" y="473" fill="#f2f7fe" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0">Helm chart + digest</text>
+<rect x="40" y="400" width="302" height="96" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.8"/>
+<text x="191" y="444" fill="#4ae4c1" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Argo CD</text>
+<text x="191" y="473" fill="#f2f7fe" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0">Render · sync · repair</text>
+<path d="M815 448H732" stroke="#ffcb79" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#affcb79)"/>
+<path d="M428 448H342" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a4ae4c1)"/>
+<path d="M191 496V562H960" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" />
+<path d="M191 562V605" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a4ae4c1)"/>
+<path d="M580 562V605" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a4ae4c1)"/>
+<path d="M960 562V605" stroke="#4ae4c1" stroke-width="2.6" stroke-linejoin="round" fill="none" marker-end="url(#a4ae4c1)"/>
+<text x="580" y="546" fill="#b3c7d9" font-size="19" font-weight="500" text-anchor="middle" letter-spacing="0">Separate Applications in one cluster</text>
+<rect x="40" y="605" width="302" height="91" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.8"/>
+<text x="191" y="646.5" fill="#4ae4c1" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Development</text>
+<text x="191" y="675.5" fill="#f2f7fe" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0">probe-dev</text>
+<rect x="428" y="605" width="302" height="91" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.8"/>
+<text x="579" y="646.5" fill="#4ae4c1" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Staging</text>
+<text x="579" y="675.5" fill="#f2f7fe" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0">probe-staging</text>
+<rect x="809" y="605" width="302" height="91" rx="14" fill="#142941" stroke="#4ae4c1" stroke-width="1.8"/>
+<text x="960" y="646.5" fill="#4ae4c1" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">Production</text>
+<text x="960" y="675.5" fill="#f2f7fe" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0">probe-production</text>
+<text x="40" y="744" fill="#b3c7d9" font-size="20" font-weight="500" text-anchor="start" letter-spacing="0">The cluster pulls the image from the registry. Promotion changes a digest in Git and reuses the image.</text>
+</svg>
