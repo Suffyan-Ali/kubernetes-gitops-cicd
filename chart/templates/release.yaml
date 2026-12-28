@@ -1,0 +1,86 @@
+{{- $v := .Values -}}
+{{- if not (has $v.environment (list "dev" "staging" "production")) }}{{ fail "unknown environment" }}{{ end -}}
+{{- if not (has $v.active (list "blue" "green")) }}{{ fail "invalid active slot" }}{{ end -}}
+{{- if not (has $v.mode (list "stable" "preview" "canary")) }}{{ fail "invalid mode" }}{{ end -}}
+{{- if and (ne $v.mode "stable") (eq $v.blue $v.green) }}{{ fail "a candidate must differ from the active image" }}{{ end -}}
+{{- $other := ternary "green" "blue" (eq $v.active "blue") -}}
+{{- range $slot := list "blue" "green" }}
+{{- $image := index $v $slot }}
+{{- if not (regexMatch "^[a-z0-9][a-z0-9.-]*(:[0-9]+)?/[a-z0-9._/-]+@sha256:[0-9a-f]{64}$" $image) }}
+{{- fail (printf "%s requires a registry image pinned by digest. Initialize the environment first." $slot) }}
+{{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: probe-{{ $slot }}
+spec:
+  replicas: {{ ternary 3 1 (eq $slot $v.active) }}
+  revisionHistoryLimit: 3
+  minReadySeconds: 3
+  progressDeadlineSeconds: 180
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: probe, slot: {{ $slot }}}
+  template:
+    metadata:
+      labels: {app: probe, slot: {{ $slot }}, environment: {{ $v.environment }}}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 20
+      {{- with $v.pullSecret }}
+      imagePullSecrets:
+        - name: {{ . | quote }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: probe
+          image: {{ $image | quote }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - {name: SLOT, value: {{ $slot | quote }}}
+            - {name: ENVIRONMENT, value: {{ $v.environment | quote }}}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 20m, memory: 24Mi}
+            limits: {cpu: 200m, memory: 64Mi}
+{{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: probe
+spec:
+  selector:
+    app: probe
+    {{- if ne $v.mode "canary" }}
+    slot: {{ $v.active }}
+    {{- end }}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: probe-preview
+spec:
+  selector: {app: probe, slot: {{ $other }}}
+  ports:
+    - {name: http, port: 80, targetPort: http}
